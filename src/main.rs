@@ -15,6 +15,16 @@ fn main() {
             Startup,
             (spawn_dotted_line, spawn_ball, spawn_paddles, spawn_camera),
         )
-        .add_systems(Update, (move_ball, update_entity_position))
+        .add_systems(
+            Update,
+            (
+                move_ball,
+                move_player1_paddle,
+                move_player2_paddle,
+                update_entity_position,
+                move_paddles.after(move_player1_paddle),
+                move_paddles.after(move_player2_paddle),
+            ),
+        )
         .run();
 }
