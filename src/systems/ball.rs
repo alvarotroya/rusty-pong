@@ -27,12 +27,35 @@ pub fn spawn_ball(
 
 pub fn move_ball(mut ball: Query<(&mut Velocity, &mut Position), With<Ball>>) {
     if let Ok((velocity, mut position)) = ball.get_single_mut() {
-        position.0 += velocity.0 + BALL_SPEED;
+        position.0 += velocity.0 * BALL_SPEED;
     }
 }
 
 pub fn update_entity_position(mut ball: Query<(&mut Transform, &Position)>) {
     for (mut transform, position) in ball.iter_mut() {
         transform.translation = position.0.extend(0.);
+    }
+}
+
+pub fn detect_scoring(
+    mut ball_query: Query<&mut Position, With<Ball>>,
+    window_query: Query<&Window>,
+    mut score_event_writer: EventWriter<Scored>,
+) {
+    let window = match window_query.get_single() {
+        Ok(window) => window,
+        Err(_) => return,
+    };
+
+    let half_window_width = window.resolution.width() / 2.;
+    let ball_position = match ball_query.get_single_mut() {
+        Ok(ball_position) => ball_position,
+        Err(_) => return,
+    };
+
+    if ball_position.0.x > half_window_width {
+        score_event_writer.send(Scored(Scorer::Player2));
+    } else if ball_position.0.x < -half_window_width {
+        score_event_writer.send(Scored(Scorer::Player1));
     }
 }

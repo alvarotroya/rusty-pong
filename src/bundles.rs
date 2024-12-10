@@ -15,8 +15,8 @@ impl BallBundle {
     pub fn new(x: f32, y: f32) -> Self {
         Self {
             ball: Ball,
-            velocity: Velocity(Vec2::new(x, y)),
             position: Position(Vec2::new(0., 0.)),
+            velocity: Velocity(Vec2::new(x, y)),
             shape: Shape(Vec2::new(BALL_SIZE, BALL_SIZE)),
         }
     }
