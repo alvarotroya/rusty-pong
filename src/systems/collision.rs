@@ -45,12 +45,10 @@ fn detect_collision(
         } else {
             Some(Collision::Right)
         }
+    } else if offset.y < 0.0 {
+        Some(Collision::Top)
     } else {
-        if offset.y < 0.0 {
-            Some(Collision::Top)
-        } else {
-            Some(Collision::Bottom)
-        }
+        Some(Collision::Bottom)
     }
 }
 
