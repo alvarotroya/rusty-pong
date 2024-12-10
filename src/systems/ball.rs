@@ -3,6 +3,7 @@ use crate::constants::*;
 use crate::BallBundle;
 use bevy::prelude::*;
 use bevy::sprite::MaterialMesh2dBundle;
+use rand::Rng;
 
 pub fn spawn_ball(
     mut commands: Commands,
@@ -57,5 +58,26 @@ pub fn detect_scoring(
         score_event_writer.send(Scored(Scorer::Player2));
     } else if ball_position.0.x < -half_window_width {
         score_event_writer.send(Scored(Scorer::Player1));
+    }
+}
+
+pub fn respawn_ball(
+    mut ball_query: Query<(&mut Position, &mut Velocity), With<Ball>>,
+    mut events: EventReader<Scored>,
+) {
+    if let Ok((mut position, mut velocity)) = ball_query.get_single_mut() {
+        for event in events.read() {
+            position.0 = Vec2::new(0., 0.);
+
+            let mut rng = rand::thread_rng();
+            let pi_4 = std::f32::consts::PI / 4.0;
+
+            let angle: f32 = match event.0 {
+                Scorer::Player1 => rng.gen_range(-pi_4..pi_4),
+                Scorer::Player2 => rng.gen_range(3.0 * pi_4..5.0 * pi_4),
+            };
+
+            velocity.0 = Vec2::new(angle.cos(), angle.sin()) * BALL_SPEED;
+        }
     }
 }

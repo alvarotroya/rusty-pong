@@ -31,6 +31,7 @@ fn main() {
                 move_player2_paddle,
                 detect_scoring,
                 update_entity_position,
+                respawn_ball.after(detect_scoring),
                 update_score.after(detect_scoring),
                 update_scoreboard.after(update_score),
                 move_paddles.after(move_player1_paddle),
