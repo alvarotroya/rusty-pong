@@ -18,6 +18,7 @@ fn main() {
             (
                 spawn_dotted_line,
                 spawn_ball,
+                spawn_boundary,
                 spawn_paddles,
                 spawn_camera,
                 spawn_scoreboard,

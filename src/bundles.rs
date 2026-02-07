@@ -49,11 +49,11 @@ pub struct BoundaryBundle {
 }
 
 impl BoundaryBundle {
-    pub fn new(x: f32, y: f32) -> Self {
+    pub fn new(x: f32, y: f32, width: f32) -> Self {
         Self {
             boundary: Boundary,
             position: Position(Vec2::new(x, y)),
-            shape: Shape(Vec2::new(BOUNDARY_WIDTH, BOUNDARY_HEIGHT)),
+            shape: Shape(Vec2::new(width, BOUNDARY_HEIGHT)),
         }
     }
 }
